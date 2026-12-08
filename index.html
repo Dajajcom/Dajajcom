@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16834a">
+<title>DajajCom</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/webp" href="logo.webp">
+<style>
+:root{--red:#c62828;--red2:#a71919;--ink:#242424;--muted:#777;--bg:#fff7f5;--line:#eee;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Tahoma,sans-serif}
+header{background:#fff;color:var(--ink);padding:8px 14px 12px;text-align:center;box-shadow:0 2px 10px #00000012;border-bottom:3px solid #f28a00}
+header .brand-logo{display:block;width:clamp(150px,42vw,220px);height:auto;max-height:220px;object-fit:contain;margin:0 auto}
+.lang-switch{display:flex;justify-content:flex-end;max-width:1000px;margin:0 auto 4px}.lang-switch button{background:#fff;color:var(--red);padding:7px 12px;border:1px solid #eee}
+
+main{max-width:1000px;margin:18px auto;padding:0 12px}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px #00000008}
+h2{font-size:20px;margin:0 0 13px;color:var(--red)}h3{font-size:16px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{border:1px solid var(--line);border-radius:15px;padding:10px;display:flex;flex-direction:column;gap:7px;align-items:stretch;background:#fff;box-shadow:0 4px 13px #0000000c;min-width:0}
+.product img{width:100%;height:132px;border-radius:10px;object-fit:contain;background:#fff}
+.emoji{width:100%;height:132px;display:grid;place-items:center;background:#fff8f5;border-radius:10px;font-size:48px;flex:none}
+.pinfo{width:100%;min-width:0;text-align:center}.pname{font-weight:bold;margin:2px 0 5px;min-height:20px}.price{color:var(--red);font-weight:bold;font-size:18px}.price small{display:block;color:var(--muted);font-size:11px;font-weight:normal;margin-top:2px}.product .controls{justify-content:center;margin-top:8px}.product .controls button{min-width:38px;padding:8px 12px}
+.controls{display:flex;align-items:center;gap:8px;margin-top:8px}
+button{border:0;border-radius:9px;padding:10px 13px;background:var(--red);color:#fff;font-weight:bold;cursor:pointer}
+button:hover{background:var(--red2)}button.secondary{background:#eee;color:#333}button.danger{background:#8d1717}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;font:inherit;background:white;margin:5px 0 10px}
+label{font-size:13px;font-weight:bold}textarea{min-height:75px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.qty{min-width:26px;text-align:center;font-weight:bold}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:#f1eeee;color:#333}.tabs button.active{background:var(--red);color:white}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.total{font-size:20px;font-weight:bold;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}[dir="ltr"] th,[dir="ltr"] td{text-align:left}th,td{padding:10px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#fff5f3}
+.stat{background:#fff5f3;border:1px solid #f5d9d5;border-radius:12px;padding:13px}.stat strong{display:block;font-size:20px;margin-top:5px}
+.notice{padding:11px;border-radius:9px;background:#fff5d8;color:#6c5100;font-size:13px;margin:10px 0}
+.delivery-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.day-choice{background:#fff;color:#242424;border:1px solid #ddd;padding:10px 6px;min-height:58px}.day-choice.selected{background:var(--red);color:#fff;border-color:var(--red)}.day-choice.closed{background:#f3f3f3;color:#999;border-color:#eee;text-decoration:line-through}.day-choice small{display:block;margin-top:4px}
+.ok{color:var(--green)}.bad{color:#b00020}.admin-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+footer{text-align:center;color:#888;font-size:12px;padding:20px}
+@media(max-width:520px){header h1{font-size:23px}.panel{padding:12px}.product{padding:8px}.product img,.emoji{height:112px}table{font-size:12px}th,td{padding:8px 4px}}
+
+/* DajajCom admin order cards */
+.order-card{background:#fff;border:1px solid #e4e9e4;border-radius:17px;padding:13px;margin:12px 0;box-shadow:0 2px 9px #00000008}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #edf0ed;padding-bottom:10px}
+.order-customer{font-size:16px;font-weight:800;line-height:1.5}.order-total{font-weight:900;color:#167544;white-space:nowrap;font-size:16px}
+.order-status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800;background:#fff4d8;color:#8a5a00;margin-top:4px}
+.order-status.accepted{background:#eaf2ff;color:#2457a6}.order-status.delivered{background:#e6f6ec;color:#167342}.order-status.cancelled{background:#fdeaea;color:#b42318}
+.order-items{margin:10px 0;padding:8px 10px;background:#f7faf7;border-radius:13px}.order-items-title{font-weight:800;color:#176b3e;margin-bottom:5px;font-size:13px}
+.order-item{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #e8eee8;font-size:13px}.order-item:last-child{border-bottom:0}
+.order-item img{width:42px;height:42px;object-fit:cover;border-radius:10px;flex:0 0 42px}.order-item .item-info{flex:1;min-width:0}.order-item .item-name{font-weight:750}.order-item .item-sub{font-size:11px;color:#66736a;margin-top:2px}.order-item .item-price{font-weight:800;white-space:nowrap}
+.order-meta{font-size:12px;color:#555;line-height:1.8;margin:9px 0}.order-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.order-actions a,.order-actions button{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:41px;padding:8px 6px;border-radius:10px;font-size:12px;font-weight:800;border:0;background:#f1f7f2;color:#176b3e}.order-actions .wa{background:#e6f7ed;color:#087443}.order-actions .danger{background:#fff0f0;color:#a51d1d}.order-actions .full{grid-column:1/-1}.order-status-select{width:100%;margin-top:9px}
+@media(max-width:520px){.order-card{padding:11px}.order-actions a,.order-actions button{font-size:11px}}
+/* Admin area uses green instead of the storefront red */
+#admin h2,#admin .total,#adminLogin h2{color:#16834a}
+#admin button:not(.secondary):not(.danger),#adminLogin button:not(.secondary):not(.danger){background:#16834a}
+#admin button:not(.secondary):not(.danger):hover,#adminLogin button:not(.secondary):not(.danger):hover{background:#10683a}
+#admin .tabs button.active{background:#16834a;color:#fff}
+#admin .stat{background:#eff9f2;border-color:#cfe9d7}
+#admin .admin-day{background:#fff;border:2px solid #d9e5dc;color:#26352b;border-radius:13px;padding:13px 8px;min-height:82px;text-align:center;line-height:1.5}
+#admin .admin-day.is-open{background:#e8f6ed;border-color:#16834a;color:#116638}
+#admin .admin-day.is-closed{background:#f2f3f2;border-color:#d8dcda;color:#7b8580}
+#admin .admin-day small{display:block;font-size:12px;margin-top:5px;font-weight:700}
+#admin .admin-day-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#admin .schedule-save{width:100%;margin-top:8px;background:#16834a!important}
+#admin .schedule-hint{background:#eff9f2;border:1px solid #cfe9d7;color:#24623c;border-radius:10px;padding:10px;font-size:13px;margin:10px 0}
+
+
+</style>
+</head>
+<body>
+<header><div class="lang-switch"><button id="langToggle" type="button" class="secondary" onclick="toggleLanguage()">🇫🇷 Français</button></div><img class="brand-logo" src="logo.webp" alt="DajajCom - دجاج طازج بجودة عالية" width="220" height="220"></header>
+<div id="installAppWrap" class="hidden" style="max-width:1000px;margin:10px auto;padding:0 12px">
+ <button id="installAppBtn" type="button" style="width:100%;background:#16834a">📲 تثبيت تطبيق DajajCom على الهاتف</button>
+</div>
+<main>
+<section id="shop">
+ <div id="adminPreviewBar" class="hidden" style="position:sticky;top:8px;z-index:50;margin:8px 0;text-align:center">
+  <button type="button" onclick="returnToAdmin()" style="background:#16834a;color:#fff;width:100%;box-shadow:0 3px 12px #0002">↩ الرجوع إلى لوحة الإدارة</button>
+ </div>
+ <div class="panel"><h2>المنتجات</h2><div id="products" class="grid"><p class="muted">كنحملو المنتجات...</p></div></div>
+ <div class="panel">
+  <h2>السلة ديالك</h2><div id="cart"><p class="muted">السلة فارغة حالياً.</p></div>
+  <div class="total" id="cartTotal">المجموع: 0 درهم</div>
+ </div>
+ <div class="panel">
+  <h2>معلومات التوصيل</h2>
+  <label>الاسم الكامل</label><input id="custName" autocomplete="name" placeholder="الاسم الكامل">
+  <label>رقم الهاتف</label><input id="custPhone" inputmode="tel" autocomplete="tel" placeholder="06xxxxxxxx">
+  <label>ملاحظة للطلب (اختيارية)</label><textarea id="custNote" placeholder="إلى عندك شي طلب خاص أو تعليمات إضافية كتبها هنا..."></textarea>
+  <h3>اختار نهار التوصيل</h3><p class="muted">اختار واحد من الأيام السبعة الجاية.</p><div id="deliveryDays" class="delivery-days"><span class="muted">كنحمّلو الأيام المتاحة...</span></div><p id="deliveryDateMessage" class="muted" aria-live="polite"></p>
+  <div class="row"><button type="button" class="secondary" onclick="getLocation()">📍 تحديد موقعي (إجباري)</button><span id="locationState" class="muted">خاصك تحدد الموقع قبل تأكيد الطلب</span></div><p class="muted">تحديد الموقع ضروري باش نوصلو الطلب للعنوان الصحيح.</p>
+  <p class="muted">الأداء نقداً عند الاستلام. الحد الأدنى للطلب هو 100 درهم.</p>
+  <button id="sendOrder" style="width:100%" onclick="submitOrder()">تأكيد الطلب عبر واتساب</button>
+  <p id="orderMessage" class="muted"></p>
+ </div>
+</section>
+
+<section id="adminLogin" class="panel hidden">
+ <h2>دخول الإدارة</h2>
+ <label>البريد الإلكتروني</label><input id="adminEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
+ <label>كلمة المرور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+ <button onclick="loginAdmin()">دخول</button> <button class="secondary" onclick="showShop()">رجوع للمتجر</button>
+ <p id="loginMessage" class="muted"></p>
+</section>
+
+<section id="admin" class="hidden">
+ <div class="panel admin-top"><div><h2 style="margin:0">لوحة الإدارة</h2><span class="muted" id="adminUser"></span></div><div class="row" style="flex:0 0 auto"><button class="secondary" onclick="previewShop()">معاينة المتجر</button><button class="danger" onclick="logoutAdmin()">خروج</button></div></div>
+ <div class="panel"><div class="tabs">
+  <button class="active" data-tab="overview" onclick="openTab('overview',this)">الإحصائيات</button>
+  <button data-tab="orders" onclick="openTab('orders',this)">الطلبات</button>
+  <button data-tab="route" onclick="openTab('route',this)">🧭 الطريق / Route</button>
+  <button data-tab="supplier" onclick="openTab('supplier',this)">الممون</button>
+  <button data-tab="productsAdmin" onclick="openTab('productsAdmin',this)">المنتجات</button>
+  <button data-tab="schedule" onclick="openTab('schedule',this)">أيام التوصيل</button>
+  <button data-tab="settings" onclick="openTab('settings',this)">الإعدادات</button>
+ </div>
+ <div id="tab-overview">
+  <div class="grid">
+   <div class="stat">رأس المال<strong id="capitalStat">0 DH</strong></div>
+   <div class="stat">المبيعات<strong id="salesStat">0 DH</strong></div>
+   <div class="stat">تكلفة السلع<strong id="costStat">0 DH</strong></div>
+   <div class="stat">الربح الإجمالي<strong id="profitStat">0 DH</strong></div>
+  </div>
+  <p class="muted">الحسابات مبنية على الطلبات المسجلة. رأس المال قيمة يدوية قابلة للتغيير من الإعدادات.</p>
+ </div>
+ <div id="tab-orders" class="hidden"><h3>جميع الطلبات</h3><div id="ordersList">...</div></div>
+ <div id="tab-route" class="hidden">
+  <h3>🧭 الطريق / Route</h3>
+  <p class="muted">اختار الزبناء اللي بغيتي توصل ليهم. غادي نرتبوهم من الأقرب للأبعد انطلاقاً من موقعك الحالي.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+   <button type="button" onclick="selectAllRouteCustomers()">اختيار الكل</button>
+   <button type="button" class="secondary" onclick="clearRouteCustomers()">إلغاء الاختيار</button>
+   <button type="button" class="secondary" onclick="renderRouteCustomers()">تحديث اللائحة</button>
+  </div>
+  <div id="routeCustomers"></div>
+  <div class="panel" style="margin-top:14px"><b>الزبناء المختارون</b>
+   <div id="routeSummary" class="muted" style="margin:8px 0">مازال ما اخترتي حتى زبون.</div>
+   <button type="button" id="buildRouteButton" onclick="buildDeliveryRoute()">📍 إنشاء الطريق انطلاقاً من موقعي</button>
+   <div id="routeResult" style="margin-top:12px"></div>
+  </div>
+ </div>
+ <div id="tab-supplier" class="hidden"><h3>ملخص طلبية الممون</h3><p class="muted">كيجمع الكميات حسب المنتج من الطلبات الجديدة والمقبولة.</p><div id="supplierList"></div><button onclick="copySupplier()">نسخ لائحة الممون</button></div>
+ <div id="tab-productsAdmin" class="hidden">
+  <h3>إضافة / تعديل منتج</h3><input id="editProductId" type="hidden">
+  <label>اسم المنتج</label><input id="pName" placeholder="مثلاً: صدر الدجاج">
+  <label>الاسم بالعربية (اختياري)</label><input id="pNameAr" placeholder="صدر الدجاج">
+  <div class="row"><div><label>ثمن البيع للكيلوغرام</label><input id="pPrice" type="number" min="0" step=".01"></div><div><label>ثمن الشراء للكيلوغرام</label><input id="pCost" type="number" min="0" step=".01"></div></div>
+  <div class="row"><div><label>إيموجي</label><input id="pEmoji" value="🍗"></div><div><label>رابط الصورة (اختياري)</label><input id="pImage" type="url" placeholder="https://..."></div></div>
+  <button onclick="saveProduct()">حفظ المنتج</button><button class="secondary" onclick="clearProductForm()">إلغاء</button>
+  <hr style="border:0;border-top:1px solid #eee;margin:16px 0"><div id="adminProducts"></div>
+ </div>
+ <div id="tab-schedule" class="hidden">
+  <h3>التحكم في أيام التوصيل</h3>
+  <p class="muted">ضغط على أي نهار باش تبدل الحالة ديالو. الأخضر يعني مفتوح، والرمادي يعني مغلق. تقدر تسد أو تحل الأيام السبعة كاملين، ومن بعد ضغط على حفظ التغييرات.</p>
+  <div class="schedule-hint">التغييرات كتبقى مؤقتة حتى تضغط على «حفظ التغييرات».</div>
+  <div id="adminDeliveryDays" class="admin-day-grid"><p class="muted">كنحمّلو الأيام...</p></div>
+  <button type="button" class="schedule-save" onclick="saveDeliverySchedule()">حفظ التغييرات</button>
+  <p id="scheduleSaveMessage" class="muted" aria-live="polite"></p>
+ </div>
+ <div id="tab-settings" class="hidden">
+  <h3>إعدادات المتجر</h3><label>رقم واتساب (مؤقتاً رقمك الشخصي للتجربة، مع رمز الدولة)</label><input id="whatsappNumber" type="tel" inputmode="numeric" placeholder="مثال: 2126XXXXXXXX"><p class="muted">تقدر تخليه فارغ دابا، أو تدخل رقمك الشخصي مؤقتاً. الرقم كيتحفظ مركزياً في Supabase وكيستعملوه جميع الزبناء.</p>
+  <label>رأس المال (درهم)</label><input id="capitalInput" type="number" min="0" step=".01">
+  <button onclick="saveSettings()">حفظ الإعدادات</button>
+  <hr style="border:0;border-top:1px solid #eee;margin:18px 0">
+  <h3>رمز الدخول للإدارة</h3>
+  <p class="muted">مايمكنش نعرضو الرمز الحالي لأسباب أمنية، ولكن تقدر تبدلو من هنا. استعمل زر العين باش تشوف الرمز الجديد قبل الحفظ.</p>
+  <label>الرمز السري الجديد</label>
+  <div class="row" style="gap:6px"><input id="newAdminPassword" type="password" autocomplete="new-password" placeholder="دخل الرمز الجديد" style="flex:1"><button type="button" class="secondary" onclick="toggleAdminPasswordVisibility()">👁</button></div>
+  <label>تأكيد الرمز السري الجديد</label><input id="confirmAdminPassword" type="password" autocomplete="new-password" placeholder="عاود دخل الرمز الجديد">
+  <button type="button" onclick="changeAdminPassword()">تغيير الرمز السري</button>
+  <div class="notice">التغيير كيتحفظ مباشرة فحساب الإدارة. من بعد، استعمل الرمز الجديد فكل مرة تدخل فيها.</div>
+  <div class="notice">رقم واتساب محفوظ في Supabase وكيبان لجميع الزبناء عند تأكيد الطلب. رأس المال باقي محفوظ في هذا الهاتف والمتصفح فقط.</div>
+ </div>
+ </div>
+</section>
+</main>
+<footer>DajajCom<br><button class="secondary" style="margin-top:8px" onclick="showLogin()">دخول الإدارة</button></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* إعدادات Supabase: عوّض المفتاح فقط بالمفتاح Publishable من مشروعك */
+const SUPABASE_URL = "https://izwpphyqcsirsvxhtjvv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_J2AnHYAcFdlMi2sZumDXJQ_KCIjuqq_";
+const MIN_ORDER = 100;
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let products = [], cart = {}, orders = [], orderItems = [], adminProducts = [], latitude = null, longitude = null;
+let blockedDates = [], selectedDeliveryDate = null;
+let supplierText = "";
+let whatsappNumber = "";
+
+const money = n => (Number(n)||0).toFixed(2).replace(/\.00$/,"") + " DH";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId = id => document.getElementById(id);
+
+let currentLanguage = localStorage.getItem("dajajcom_language") === "fr" ? "fr" : "ar";
+const FR = {
+"جميع الطلبات":"Toutes les commandes", "الطلب رقم":"Commande n°", "جديد":"Nouveau", "مقبول":"Acceptée", "تم التسليم":"Livrée", "ملغى":"Annulée", "المنتجات والكمية":"Articles et quantités", "ملاحظة الزبون":"Note du client", "نهار التوصيل":"Jour de livraison", "تاريخ الطلب":"Date de commande", "واتساب الزبون":"WhatsApp client", "اتصال":"Appeler", "فتح Google Maps":"Ouvrir Google Maps", "فتح Waze":"Ouvrir Waze", "تعديل الملاحظة":"Modifier la note", "حذف الطلب":"Supprimer la commande", "تأكيد حذف الطلب؟":"Confirmer la suppression de cette commande ?", "كتب الملاحظة الجديدة":"Saisissez la nouvelle note", "ما كايناش طلبات.":"Aucune commande.", "بدون ملاحظة":"Sans note", "الموقع غير متوفر":"Localisation indisponible", "الكمية":"Quantité", "المجموع":"Total",
+
+"طلب الدجاج الطري":"Poulet frais à commander", "المنتجات":"Produits", "كنحملو المنتجات...":"Chargement des produits...", "السلة ديالك":"Votre panier", "السلة فارغة حالياً.":"Votre panier est vide pour le moment.", "المجموع":"Total", "معلومات التوصيل":"Informations de livraison", "الاسم الكامل":"Nom complet", "رقم الهاتف":"Numéro de téléphone", "ملاحظة للطلب (اختيارية)":"Note de commande (facultatif)", "إلى عندك شي طلب خاص أو تعليمات إضافية كتبها هنا...":"Ajoutez ici une demande particulière ou des instructions...", "اختار نهار التوصيل":"Choisissez le jour de livraison", "اختار واحد من الأيام السبعة الجاية.":"Choisissez un jour parmi les sept prochains jours.", "كنحمّلو الأيام المتاحة...":"Chargement des jours disponibles...", "تحديد موقعي (إجباري)":"📍 Partager ma position (obligatoire)", "خاصك تحدد الموقع قبل تأكيد الطلب":"Veuillez partager votre position avant de confirmer.", "تحديد الموقع ضروري باش نوصلو الطلب للعنوان الصحيح.":"La localisation est nécessaire pour livrer à la bonne adresse.", "الأداء نقداً عند الاستلام. الحد الأدنى للطلب هو 100 درهم.":"Paiement à la livraison. Minimum de commande : 100 DH.", "تأكيد الطلب عبر واتساب":"Confirmer la commande via WhatsApp", "دخول الإدارة":"Connexion administrateur", "البريد الإلكتروني":"Adresse e-mail", "كلمة المرور":"Mot de passe", "دخول":"Se connecter", "رجوع للمتجر":"Retour à la boutique", "لوحة الإدارة":"Tableau de bord", "حساب الإدارة":"Compte administrateur", "المتجر":"Boutique", "خروج":"Déconnexion", "الإحصائيات":"Statistiques", "الطلبات":"Commandes", "الممون":"Fournisseur", "المنتجات":"Produits", "أيام التوصيل":"Jours de livraison", "الإعدادات":"Paramètres", "رأس المال":"Capital", "المبيعات":"Ventes", "تكلفة السلع":"Coût des marchandises", "الربح الإجمالي":"Bénéfice brut", "الحسابات مبنية على الطلبات المسجلة. رأس المال قيمة يدوية قابلة للتغيير من الإعدادات.":"Les calculs sont basés sur les commandes enregistrées. Le capital est une valeur saisie manuellement dans les paramètres.", "جميع الطلبات":"Toutes les commandes", "ملخص طلبية الممون":"Récapitulatif fournisseur", "كيجمع الكميات حسب المنتج من الطلبات الجديدة والمقبولة.":"Totalise les quantités par produit pour les commandes nouvelles et acceptées.", "نسخ لائحة الممون":"Copier la liste du fournisseur", "إضافة / تعديل منتج":"Ajouter / modifier un produit", "اسم المنتج":"Nom du produit", "الاسم بالعربية (اختياري)":"Nom en arabe (facultatif)", "ثمن البيع للكيلوغرام":"Prix de vente au kilo", "ثمن الشراء للكيلوغرام":"Prix d'achat au kilo", "إيموجي":"Emoji", "رابط الصورة (اختياري)":"URL de l'image (facultatif)", "حفظ المنتج":"Enregistrer le produit", "إلغاء":"Annuler", "التحكم في أيام التوصيل":"Gestion des jours de livraison", "سد أو افتح أي يوم من الأيام السبعة الجاية. الأيام المسدودة لن تقبل طلبات جديدة.":"Fermez ou ouvrez un jour parmi les sept prochains. Les jours fermés n'acceptent pas de nouvelles commandes.", "التاريخ":"Date", "سبب الإغلاق (اختياري)":"Motif de fermeture (facultatif)", "مثلاً: عطلة أو توقف مؤقت":"Ex. : congé ou fermeture temporaire", "إغلاق اليوم":"Fermer ce jour", "الأيام المغلقة":"Jours fermés", "إعدادات المتجر":"Paramètres de la boutique", "رقم واتساب (مؤقتاً رقمك الشخصي للتجربة، مع رمز الدولة)":"Numéro WhatsApp (votre numéro personnel pour le test, avec l'indicatif du pays)", "مثال: 2126XXXXXXXX":"Exemple : 2126XXXXXXXX", "تقدر تخليه فارغ دابا، أو تدخل رقمك الشخصي مؤقتاً. الرقم كيتحفظ مركزياً في Supabase وكيستعملوه جميع الزبناء.":"Vous pouvez laisser ce champ vide ou saisir temporairement votre numéro personnel. Le numéro est enregistré dans Supabase et utilisé pour tous les clients.", "رأس المال (درهم)":"Capital (DH)", "حفظ الإعدادات":"Enregistrer les paramètres", "رقم واتساب محفوظ في Supabase وكيبان لجميع الزبناء عند تأكيد الطلب. رأس المال باقي محفوظ في هذا الهاتف والمتصفح فقط.":"Le numéro WhatsApp est enregistré dans Supabase et utilisé lors de la confirmation. Le capital reste enregistré uniquement sur cet appareil et ce navigateur.", "ما كاين حتى نهار مغلق.":"Aucun jour n'est fermé.", "بدون سبب":"Sans motif", "إعادة الفتح":"Rouvrir", "اختار تاريخ من الأيام السبعة الجاية.":"Choisissez une date parmi les sept prochains jours.", "تعذر إغلاق اليوم: ":"Impossible de fermer ce jour : ", "تم إغلاق اليوم.":"Jour fermé.", "تعذر إعادة فتح اليوم: ":"Impossible de rouvrir ce jour : ", "تمت إعادة فتح اليوم.":"Jour rouvert.", "مغلق":"Fermé", "مختار":"Sélectionné", "متاح":"Disponible", "خاصك تختار نهار التوصيل.":"Veuillez choisir un jour de livraison.", "تاريخ التوصيل: ":"Date de livraison : ", "تعذر تحميل أيام التوصيل. ":"Impossible de charger les jours de livraison. ", "تعذر تحميل المنتجات. راجع إعدادات Supabase.":"Impossible de charger les produits. Vérifiez les paramètres Supabase.", "ما كاين حتى منتج متاح حالياً.":"Aucun produit disponible pour le moment.", "حذف":"Supprimer", "المتصفح لا يدعم تحديد الموقع":"Votre navigateur ne prend pas en charge la géolocalisation.", "كنحددو الموقع...":"Localisation en cours...", "تم تحديد الموقع بنجاح ✓":"Position obtenue avec succès ✓", "خاصك تسمح للمتصفح باستعمال الموقع":"Autorisez le navigateur à accéder à votre position.", "الموقع غير متوفر، عاود المحاولة":"Position indisponible. Réessayez.", "انتهت مهلة تحديد الموقع، عاود المحاولة":"Délai de localisation dépassé. Réessayez.", "السلة فارغة.":"Votre panier est vide.", "الحد الأدنى للطلب هو ":"Le montant minimum de commande est de ", " درهم.":" DH.", "عمر الاسم الكامل ورقم الهاتف.":"Veuillez saisir votre nom complet et votre numéro de téléphone.", "تحديد الموقع إجباري. ضغط على زر تحديد موقعي وسمح للمتصفح بالوصول للموقع.":"La localisation est obligatoire. Appuyez sur le bouton de localisation et autorisez l'accès.", "اختار نهار التوصيل.":"Veuillez choisir un jour de livraison.", "هاد النهار تسد. اختار نهار آخر.":"Ce jour est fermé. Choisissez un autre jour.", "كنسجلو الطلب...":"Enregistrement de la commande...", "طلب جديد من DajajCom":"Nouvelle commande DajajCom", "رقم الطلب: ":"N° de commande : ", "الاسم: ":"Nom : ", "الهاتف: ":"Téléphone : ", "الموقع: ":"Position : ", "ملاحظة: ":"Note : ", "لا توجد":"Aucune", "نهار التوصيل: ":"Jour de livraison : ", "المجموع: ":"Total : ", "الأداء نقداً عند الاستلام":"Paiement en espèces à la livraison", "تسجل الطلب بنجاح. غادي يتحل واتساب باش تصيفطو.":"Commande enregistrée. WhatsApp va s'ouvrir pour envoyer le message.", "تسجل الطلب بنجاح، ولكن رقم واتساب مازال ما تضفش فالإعدادات. رقم الطلب: ":"Commande enregistrée, mais aucun numéro WhatsApp n'est configuré. N° de commande : ", "وقع مشكل فإرسال الطلب: ":"Une erreur est survenue lors de l'envoi : ", "خطأ غير معروف":"Erreur inconnue", "دخل البريد الإلكتروني وكلمة المرور.":"Saisissez votre adresse e-mail et votre mot de passe.", "فشل الدخول: ":"Échec de connexion : ", "جديد":"Nouveau", "مقبول":"Acceptée", "تم التسليم":"Livrée", "ملغى":"Annulée", "فتح الموقع على الخريطة":"Voir la position sur la carte", "لا يوجد موقع مسجل":"Aucune position enregistrée", "ما كايناش طلبات.":"Aucune commande.", "ملاحظة: ":"Note : ", "ما كايناش طلبيات جديدة أو مقبولة للممون.":"Aucune nouvelle commande ou commande acceptée pour le fournisseur.", "اللائحة فارغة.":"La liste est vide.", "تنسخات اللائحة.":"Liste copiée.", "ما قدرناش ننسخوها.":"Impossible de copier la liste.", "بيع":"Vente", "شراء":"Achat", "تعديل":"Modifier", "تعطيل":"Désactiver", "تفعيل":"Activer", "تأكد من الاسم والأثمنة.":"Vérifiez le nom et les prix.", "ما تحفظش المنتج: ":"Impossible d'enregistrer le produit : ", "تحفظ المنتج.":"Produit enregistré.", "دخل رقم واتساب صحيح مع رمز الدولة، مثلاً 2126XXXXXXXX.":"Saisissez un numéro WhatsApp valide avec l'indicatif du pays, ex. 2126XXXXXXXX.", "ما قدرناش نحفظو رقم واتساب في Supabase: ":"Impossible d'enregistrer le numéro WhatsApp dans Supabase : ", "تحفظ رقم واتساب بنجاح، وغادي يستعملوه جميع الزبناء.":"Numéro WhatsApp enregistré. Il sera utilisé pour tous les clients.", "تحيدات قيمة رقم واتساب. تقدر تزيدها من بعد.":"Le numéro WhatsApp a été effacé. Vous pourrez l'ajouter plus tard.", "لا توجد":"Aucune", "رقم":"N°", "الزبون":"Client", "الهاتف / الملاحظة / الموقع":"Téléphone / note / position", "الحالة":"Statut", "نهار التوصيل":"Jour de livraison", "تاريخ الطلب":"Date de commande", "الموقع":"Position", "حساب الإدارة":"Compte administrateur"
+};
+function tr(ar){return currentLanguage === "fr" ? (FR[ar] || ar) : ar;}
+function locale(){return currentLanguage === "fr" ? "fr-FR" : "ar-MA";}
+function setLanguage(lang){
+ currentLanguage = lang === "fr" ? "fr" : "ar";
+ localStorage.setItem("dajajcom_language", currentLanguage);
+ document.documentElement.lang = currentLanguage;
+ document.documentElement.dir = currentLanguage === "fr" ? "ltr" : "rtl";
+ const toggle = byId("langToggle"); if(toggle) toggle.textContent = currentLanguage === "fr" ? "🇲🇦 العربية" : "🇫🇷 Français";
+ const reverse = Object.fromEntries(Object.entries(FR).map(([a,f])=>[f,a]));
+ const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode(node){return node.parentElement && !["SCRIPT","STYLE"].includes(node.parentElement.tagName) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;}});
+ let node; while((node=walker.nextNode())){const raw=node.nodeValue;const trimmed=raw.trim();if(!trimmed)continue;const translated=currentLanguage==="fr"?FR[trimmed]:reverse[trimmed];if(translated)node.nodeValue=raw.replace(trimmed,translated);}
+ const placeholders={custName:["الاسم الكامل","Nom complet"],custPhone:["06xxxxxxxx","06xxxxxxxx"],custNote:["إلى عندك شي طلب خاص أو تعليمات إضافية كتبها هنا...","Ajoutez ici une demande particulière ou des instructions..."],adminEmail:["البريد الإلكتروني","Adresse e-mail"],adminPassword:["كلمة المرور","Mot de passe"],pName:["مثلاً: صدر الدجاج","Ex. : blanc de poulet"],pNameAr:["صدر الدجاج","Blanc de poulet"],pImage:["https://...","https://..."],closeReason:["مثلاً: عطلة أو توقف مؤقت","Ex. : congé ou fermeture temporaire"],whatsappNumber:["مثال: 2126XXXXXXXX","Exemple : 2126XXXXXXXX"]};
+ Object.entries(placeholders).forEach(([id,v])=>{const el=byId(id);if(el)el.placeholder=v[currentLanguage==="fr"?1:0]});
+ renderProducts(); renderCart(); renderDeliveryDays();
+ if(!byId("admin").classList.contains("hidden")){renderOrders();renderSupplier();renderAdminDeliveryDays();if(window.adminProductCache)renderAdminProducts(window.adminProductCache);}
+}
+function toggleLanguage(){setLanguage(currentLanguage==="ar"?"fr":"ar");}
+
+function showShop(){byId("shop").classList.remove("hidden");byId("adminLogin").classList.add("hidden");byId("admin").classList.add("hidden");window.scrollTo(0,0)}
+function previewShop(){
+ byId("shop").classList.remove("hidden");
+ byId("adminLogin").classList.add("hidden");
+ byId("admin").classList.add("hidden");
+ byId("adminPreviewBar").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function returnToAdmin(){
+ byId("adminPreviewBar").classList.add("hidden");
+ byId("shop").classList.add("hidden");
+ byId("adminLogin").classList.add("hidden");
+ byId("admin").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function showLogin(){byId("shop").classList.add("hidden");byId("adminLogin").classList.remove("hidden");byId("admin").classList.add("hidden");window.scrollTo(0,0)}
+function showAdmin(){byId("shop").classList.add("hidden");byId("adminLogin").classList.add("hidden");byId("admin").classList.remove("hidden");byId("adminUser").textContent=db.auth.getUser ? "حساب الإدارة" : "";loadAdminData();window.scrollTo(0,0)}
+function openTab(name,btn){document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.add("hidden"));byId("tab-"+name).classList.remove("hidden");document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");if(name==="orders"||name==="overview"||name==="supplier"||name==="route")loadAdminData();if(name==="route")renderRouteCustomers();if(name==="schedule")loadAdminClosures()}
+
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function sevenDays(){const d=new Date();d.setHours(12,0,0,0);return Array.from({length:7},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return x})}
+function renderDeliveryDays(){const el=byId("deliveryDays");if(!el)return;const days=sevenDays(),closed=new Set(blockedDates.map(x=>x.delivery_date));const valid=days.map(dateKey);if(selectedDeliveryDate&&(!valid.includes(selectedDeliveryDate)||closed.has(selectedDeliveryDate)))selectedDeliveryDate=null;el.innerHTML=days.map(d=>{const k=dateKey(d),off=closed.has(k),sel=selectedDeliveryDate===k;return `<button type="button" class="day-choice ${off?'closed':''} ${sel?'selected':''}" ${off?'disabled':`onclick="selectDeliveryDate('${k}')"`}>${esc(d.toLocaleDateString(locale(),{weekday:"short",day:"numeric",month:"short"}))}<small>${off?tr('مغلق'):sel?tr('مختار'):tr('متاح')}</small></button>`}).join("");byId("deliveryDateMessage").textContent=selectedDeliveryDate?tr('تاريخ التوصيل: ')+new Date(selectedDeliveryDate+'T12:00:00').toLocaleDateString(locale()):tr('خاصك تختار نهار التوصيل.')}
+function selectDeliveryDate(k){selectedDeliveryDate=k;renderDeliveryDays()}
+async function loadDeliveryDates(){const ks=sevenDays().map(dateKey);const {data,error}=await db.from('delivery_closed_dates').select('delivery_date,reason').gte('delivery_date',ks[0]).lte('delivery_date',ks[6]);if(error){console.error(error);byId('deliveryDays').innerHTML='<p class="bad">'+tr('تعذر تحميل أيام التوصيل. ')+esc(error.message)+'</p>';return}blockedDates=data||[];renderDeliveryDays()}
+let adminScheduleInitial = new Set();
+let adminScheduleDraft = new Set();
+function renderAdminDeliveryDays(){
+ const el=byId('adminDeliveryDays');if(!el)return;
+ const days=sevenDays();
+ el.innerHTML=days.map(d=>{
+  const k=dateKey(d),closed=adminScheduleDraft.has(k);
+  const label=esc(d.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'short'}));
+  return `<button type="button" class="admin-day ${closed?'is-closed':'is-open'}" aria-pressed="${!closed}" onclick="toggleAdminDeliveryDay('${k}')"><b>${label}</b><small>${closed?'🔒 '+tr('مغلق'):'✓ '+tr('مفتوح')}</small></button>`;
+ }).join('');
+ const changed=adminScheduleDraft.size!==adminScheduleInitial.size||[...adminScheduleDraft].some(k=>!adminScheduleInitial.has(k));
+ byId('scheduleSaveMessage').textContent=changed?'كاينين تغييرات مازال ما تحفظوش.':'جميع التغييرات محفوظة.';
+}
+function toggleAdminDeliveryDay(k){
+ if(adminScheduleDraft.has(k))adminScheduleDraft.delete(k);else adminScheduleDraft.add(k);
+ renderAdminDeliveryDays();
+}
+async function loadAdminClosures(){
+ const ks=sevenDays().map(dateKey);
+ const {data,error}=await db.from('delivery_closed_dates').select('delivery_date,reason').gte('delivery_date',ks[0]).lte('delivery_date',ks[6]);
+ if(error){byId('adminDeliveryDays').innerHTML='<p class="bad">'+esc(error.message)+'</p>';return}
+ adminScheduleInitial=new Set((data||[]).map(x=>x.delivery_date));
+ adminScheduleDraft=new Set(adminScheduleInitial);
+ renderAdminDeliveryDays();
+}
+async function saveDeliverySchedule(){
+ const btn=document.querySelector('#tab-schedule .schedule-save');
+ if(btn){btn.disabled=true;btn.textContent='جارٍ الحفظ...'}
+ try{
+  const toClose=[...adminScheduleDraft].filter(k=>!adminScheduleInitial.has(k));
+  const toOpen=[...adminScheduleInitial].filter(k=>!adminScheduleDraft.has(k));
+  for(const date of toClose){
+   const {error}=await db.from('delivery_closed_dates').upsert({delivery_date:date,reason:'إغلاق من لوحة الإدارة'},{onConflict:'delivery_date'});
+   if(error)throw error;
+  }
+  for(const date of toOpen){
+   const {error}=await db.from('delivery_closed_dates').delete().eq('delivery_date',date);
+   if(error)throw error;
+  }
+  adminScheduleInitial=new Set(adminScheduleDraft);
+  await loadDeliveryDates();
+  renderAdminDeliveryDays();
+  alert('تحفظات تغييرات أيام التوصيل بنجاح.');
+ }catch(error){
+  alert('وقع مشكل أثناء حفظ الأيام: '+error.message);
+  await loadAdminClosures();
+ }finally{
+  if(btn){btn.disabled=false;btn.textContent='حفظ التغييرات'}
+ }
+}
+
+async function loadWhatsappSetting(){
+ const {data,error}=await db.from("dajajcom_settings").select("whatsapp_number").eq("id",1).maybeSingle();
+ if(error){console.error("تعذر تحميل رقم واتساب:",error.message);return whatsappNumber}
+ whatsappNumber=String(data?.whatsapp_number||"").replace(/\D/g,"");
+ return whatsappNumber;
+}
+
+async function loadProducts(){
+ const {data,error}=await db.from("products").select("*").eq("is_active",true).order("id");
+ if(error){byId("products").innerHTML='<p class="bad">تعذر تحميل المنتجات. راجع إعدادات Supabase.</p>';console.error(error);return}
+ products=data||[];renderProducts();
+}
+function productPhoto(p){
+ if(p.image_url)return p.image_url;
+ const n=((p.name_ar||"")+" "+(p.name||"")).toLowerCase();
+ let file=8;
+ if(/brochette|skewer|سيخ|بروشيت/.test(n))file=4;
+ else if(/eminc|sliced|strips|صدر\s*مقطع|مقطع\s*صدر|شرائح\s*صدر|شرائح الدجاج/.test(n))file=9;
+ else if(/diced|cube|مكعب|مكعبات/.test(n))file=5;
+ else if(/steak|ستيك/.test(n))file=6;
+ else if(/pil(on)?|drumstick|ساق|فخذ صغير|فخد صغير/.test(n))file=1;
+ else if(/cuisse complete|leg quarter|فخذ كامل|فخد كامل|ورك كامل/.test(n))file=2;
+ else if(/blanc|breast|صدر/.test(n))file=3;
+ else if(/haut de cuisse.*sans|boneless thigh|بدون عظم|بلا عظم/.test(n))file=8;
+ else if(/haut de cuisse|thigh|فخذ|فخد|ورك/.test(n))file=7;
+ return "chicken-"+file+".webp";
+}
+function renderProducts(){
+ const host=byId("products");
+ if(!products.length){host.innerHTML='<p class="muted">ما كاين حتى منتج متاح حالياً.</p>';return}
+ host.innerHTML=products.map(p=>`<div class="product"><img src="${esc(productPhoto(p))}" alt="${esc((currentLanguage==='fr'?(p.name||p.name_ar):(p.name_ar||p.name)))}" loading="lazy" onerror="this.onerror=null;this.src='chicken-3.webp'"><div class="pinfo"><div class="pname">${esc((currentLanguage==='fr'?(p.name||p.name_ar):(p.name_ar||p.name)))}</div><div class="price">${money(Number(p.price)/2)} <small>${currentLanguage==='fr'?'pour 500 g':'لـ 500 غرام'}</small></div><div class="controls"><button onclick="changeQty(${p.id},-0.5)">−</button><span class="qty" id="q-${p.id}">${cart[p.id]?.qty||0}</span><small>kg</small><button onclick="changeQty(${p.id},0.5)">+</button></div></div></div>`).join("");
+ renderCart();
+}
+function changeQty(id,delta){const p=products.find(x=>x.id===id);if(!p)return;const q=Math.max(0,Math.round((Number(cart[id]?.qty||0)+delta)*2)/2);if(q===0)delete cart[id];else cart[id]={qty:q};const el=byId("q-"+id);if(el)el.textContent=q;renderCart()}
+function renderCart(){
+ const entries=Object.entries(cart).map(([id,v])=>({p:products.find(p=>p.id===Number(id)),qty:v.qty})).filter(x=>x.p);
+ let total=entries.reduce((s,x)=>s+x.qty*Number(x.p.price),0);
+ byId("cart").innerHTML=entries.length?entries.map(x=>`<div class="row"><span>${esc(currentLanguage==='fr'?(x.p.name||x.p.name_ar):(x.p.name_ar||x.p.name))} × ${x.qty} kg</span><b>${money(x.qty*x.p.price)}</b><button class="secondary" onclick="changeQty(${x.p.id},-${x.qty})">${tr("حذف")}</button></div>`).join(""):'<p class="muted">السلة فارغة حالياً.</p>';
+ byId("cartTotal").textContent=tr("المجموع")+": "+money(total);
+}
+function getLocation(){
+ if(!navigator.geolocation){latitude=null;longitude=null;byId("locationState").textContent=tr("المتصفح لا يدعم تحديد الموقع");byId("locationState").className="bad";return}
+ latitude=null;longitude=null;byId("locationState").textContent=tr("كنحددو الموقع...");byId("locationState").className="muted";
+ navigator.geolocation.getCurrentPosition(pos=>{latitude=pos.coords.latitude;longitude=pos.coords.longitude;byId("locationState").textContent=tr("تم تحديد الموقع بنجاح ✓");byId("locationState").className="ok"},err=>{latitude=null;longitude=null;const msg=err.code===1?tr("خاصك تسمح للمتصفح باستعمال الموقع"):err.code===2?tr("الموقع غير متوفر، عاود المحاولة"):tr("انتهت مهلة تحديد الموقع، عاود المحاولة");byId("locationState").textContent=msg;byId("locationState").className="bad"},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
+async function submitOrder(){
+ const items=Object.entries(cart).map(([id,v])=>({product_id:Number(id),quantity:Number(v.qty)}));
+ const total=items.reduce((sum,x)=>{const p=products.find(p=>p.id===x.product_id);return sum+(p?Number(p.price)*x.quantity:0)},0);
+ const name=byId("custName").value.trim(),phone=byId("custPhone").value.trim(),note=byId("custNote").value.trim();
+ if(!items.length){alert(tr("السلة فارغة."));return}
+ if(total<MIN_ORDER){alert(tr("الحد الأدنى للطلب هو ")+MIN_ORDER+tr(" درهم."));return}
+ if(!name||!phone){alert(tr("عمر الاسم الكامل ورقم الهاتف."));return}
+ if(latitude===null||longitude===null){alert(tr("تحديد الموقع إجباري. ضغط على زر تحديد موقعي وسمح للمتصفح بالوصول للموقع."));return}
+ if(!selectedDeliveryDate){alert(tr("اختار نهار التوصيل."));return}
+ if(blockedDates.some(x=>x.delivery_date===selectedDeliveryDate)){alert(tr("هاد النهار تسد. اختار نهار آخر."));selectedDeliveryDate=null;renderDeliveryDays();return}
+ const btn=byId("sendOrder");btn.disabled=true;btn.textContent=tr("كنسجلو الطلب...");
+ try{
+  const {data,error}=await db.rpc("create_public_order",{p_customer_name:name,p_phone:phone,p_note:note,p_delivery_date:selectedDeliveryDate,p_latitude:latitude,p_longitude:longitude,p_items:items});
+  if(error)throw error;
+  const orderId=data;
+  const details=items.map(x=>{const p=products.find(p=>p.id===x.product_id);const pname=p?(currentLanguage==="fr"?(p.name||p.name_ar):(p.name_ar||p.name)):"";return `${pname} : ${x.quantity} kg × ${p?.price} DH`}).join("\n");
+  const deliveryLabel=new Date(selectedDeliveryDate+"T12:00:00").toLocaleDateString(locale());
+  const msg=currentLanguage==="fr"
+   ? `Nouvelle commande DajajCom\nN° de commande : ${orderId}\nNom : ${name}\nTéléphone : ${phone}\nPosition : https://maps.google.com/?q=${latitude},${longitude}\nNote : ${note||"Aucune"}\nJour de livraison : ${deliveryLabel}\n${details}\nTotal : ${money(total)}\nPaiement en espèces à la livraison`
+   : `طلب جديد من DajajCom\nرقم الطلب: ${orderId}\nالاسم: ${name}\nالهاتف: ${phone}\nالموقع: https://maps.google.com/?q=${latitude},${longitude}\nملاحظة: ${note||"لا توجد"}\nنهار التوصيل: ${deliveryLabel}\n${details}\nالمجموع: ${money(total)}\nالأداء نقداً عند الاستلام`;
+  const number=await loadWhatsappSetting();
+  cart={};renderProducts();byId("orderMessage").textContent=tr("تسجل الطلب بنجاح. غادي يتحل واتساب باش تصيفطو.");
+  if(number){window.location.href="https://wa.me/"+number+"?text="+encodeURIComponent(msg)}
+  else{alert(currentLanguage==="fr"?"Commande enregistrée, mais aucun numéro WhatsApp n’est configuré. N° de commande : "+orderId:"تسجل الطلب بنجاح، ولكن رقم واتساب مازال ما تضفش فالإعدادات. رقم الطلب: "+orderId)}
+ }catch(e){console.error(e);byId("orderMessage").textContent=tr("وقع مشكل فإرسال الطلب: ")+(e.message||tr("خطأ غير معروف"))}
+ finally{btn.disabled=false;btn.textContent=tr("تأكيد الطلب عبر واتساب")}
+}
+
+async function loginAdmin(){
+ const email=byId("adminEmail").value.trim(),password=byId("adminPassword").value;
+ if(!email||!password){byId("loginMessage").textContent=tr("دخل البريد الإلكتروني وكلمة المرور.");return}
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){byId("loginMessage").textContent=tr("فشل الدخول: ")+error.message;return}
+ showAdmin();
+}
+async function logoutAdmin(){await db.auth.signOut();showShop()}
+async function checkSession(){const {data}=await db.auth.getSession();if(data.session)showAdmin()}
+async function loadAdminData(){
+ const {data:os,error:oe}=await db.from("orders").select("*").order("created_at",{ascending:false});
+ if(oe){console.error(oe);return}
+ orders=os||[];
+ const {data:its,error:ie}=await db.from("order_items").select("*");
+ if(ie){console.error(ie);return}
+ orderItems=its||[];
+ const {data:ps,error:pe}=await db.from("products").select("*").order("id");
+ if(pe)console.error(pe); adminProducts=ps||[];
+ const sales=orders.filter(o=>o.status!=="cancelled").reduce((s,o)=>s+Number(o.total||0),0);
+ const cost=orderItems.filter(i=>orders.some(o=>o.id===i.order_id&&o.status!=="cancelled")).reduce((s,i)=>s+Number(i.quantity)*Number(i.unit_cost),0);
+ byId("salesStat").textContent=money(sales);byId("costStat").textContent=money(cost);byId("profitStat").textContent=money(sales-cost);
+ byId("capitalStat").textContent=money(Number(localStorage.getItem("dajajcom_capital")||1000));
+ byId("capitalInput").value=localStorage.getItem("dajajcom_capital")||1000;
+ await loadWhatsappSetting(); byId("whatsappNumber").value=whatsappNumber;
+ renderOrders();renderSupplier();renderAdminProducts(adminProducts);
+}
+function orderStatusLabel(status){return tr(({new:"جديد",accepted:"مقبول",delivered:"تم التسليم",cancelled:"ملغى"})[status]||"جديد")}
+function customerWhatsapp(phone,id){let n=String(phone||"").replace(/\D/g,"");if(n.startsWith("0"))n="212"+n.slice(1);else if(n.startsWith("2120"))n="212"+n.slice(4);const msg=encodeURIComponent(`سلام، بخصوص الطلب رقم #${id} من DajajCom.`);return n?`https://wa.me/${n}?text=${msg}`:"#"}
+let routeSelectedIds=new Set();
+function routeEligibleOrders(){
+ return orders.filter(o=>!["delivered","cancelled"].includes(o.status||"new")
+  &&o.latitude!=null&&o.longitude!=null&&Number.isFinite(Number(o.latitude))&&Number.isFinite(Number(o.longitude)));
+}
+function renderRouteCustomers(){
+ const host=byId("routeCustomers");if(!host)return;
+ const eligible=routeEligibleOrders();
+ routeSelectedIds=new Set([...routeSelectedIds].filter(id=>eligible.some(o=>String(o.id)===id)));
+ host.innerHTML=eligible.length?eligible.map(o=>`<label style="display:flex;gap:10px;align-items:center;padding:11px;margin:7px 0;border:1px solid #dce8df;border-radius:12px;background:${routeSelectedIds.has(String(o.id))?'#e9f7ed':'#fff'}">
+ <input type="checkbox" ${routeSelectedIds.has(String(o.id))?'checked':''} onchange="toggleRouteCustomer('${String(o.id)}',this.checked)" style="width:20px;height:20px;accent-color:#16834a">
+ <span style="flex:1"><b>${esc(o.customer_name||'زبون')}</b><br><small>${esc(o.phone||'')} · #${esc(o.id)}</small></span><b>${money(o.total)}</b></label>`).join(''):'<p class="muted">ما كايناش طلبات مفتوحة فيها إحداثيات GPS. الطلبات بلا موقع ما يمكنش نرتبوها فالطريق.</p>';
+ byId("routeSummary").textContent=routeSelectedIds.size?`اخترتي ${routeSelectedIds.size} زبون.`:"مازال ما اخترتي حتى زبون.";
+}
+function toggleRouteCustomer(id,on){if(on)routeSelectedIds.add(String(id));else routeSelectedIds.delete(String(id));renderRouteCustomers()}
+function selectAllRouteCustomers(){routeSelectedIds=new Set(routeEligibleOrders().map(o=>String(o.id)));renderRouteCustomers()}
+function clearRouteCustomers(){routeSelectedIds.clear();byId("routeResult").innerHTML="";renderRouteCustomers()}
+function routeKm(a,b){const r=x=>x*Math.PI/180,d1=r(Number(b.latitude)-Number(a.latitude)),d2=r(Number(b.longitude)-Number(a.longitude)),v=Math.sin(d1/2)**2+Math.cos(r(Number(a.latitude)))*Math.cos(r(Number(b.latitude)))*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(v))}
+function buildDeliveryRoute(){
+ const stops=routeEligibleOrders().filter(o=>routeSelectedIds.has(String(o.id)));
+ if(!stops.length){alert("اختار زبون واحد على الأقل عندو GPS.");return}
+ const btn=byId("buildRouteButton");btn.disabled=true;btn.textContent="كنحددو موقعك...";
+ if(!navigator.geolocation){btn.disabled=false;alert("المتصفح ما كيدعمش تحديد الموقع.");return}
+ navigator.geolocation.getCurrentPosition(pos=>{
+  let current={latitude:pos.coords.latitude,longitude:pos.coords.longitude},remaining=stops.slice(),ordered=[];
+  while(remaining.length){let best=0,dist=Infinity;remaining.forEach((o,i)=>{const d=routeKm(current,o);if(d<dist){dist=d;best=i}});current=remaining.splice(best,1)[0];ordered.push(current)}
+  const coord=o=>`${Number(o.latitude)},${Number(o.longitude)}`,origin=`${pos.coords.latitude},${pos.coords.longitude}`,dest=coord(ordered[ordered.length-1]);
+  const wp=ordered.slice(0,-1).map(coord).join("|");
+  let url=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}&travelmode=driving`;
+  if(wp)url+=`&waypoints=${encodeURIComponent(wp)}`;
+  byId("routeResult").innerHTML=`<p style="color:#16834a">ترتيب تقريبي حسب أقرب مسافة جغرافية. Google Maps غادي يحسب مسار السياقة الفعلي.</p><div style="max-height:250px;overflow:auto">${ordered.map((o,i)=>`<div style="padding:8px;border-bottom:1px solid #ddd"><b>${i+1}. ${esc(o.customer_name||'زبون')}</b><br><small>${esc(o.phone||'')} · الطلب #${esc(o.id)}</small></div>`).join('')}</div><a href="${url}" target="_blank" rel="noopener" style="display:block;background:#16834a;color:white;text-align:center;padding:13px;border-radius:10px;text-decoration:none;margin-top:12px">افتح الطريق فـ Google Maps</a>`;
+  btn.disabled=false;btn.textContent="🔄 إعادة إنشاء الطريق";
+ },err=>{btn.disabled=false;btn.textContent="📍 إنشاء الطريق انطلاقاً من موقعي";alert(err.code===1?"خاصك تسمح باستعمال الموقع. تأكد من GPS.":"ما قدرناش نحددو موقعك.");},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
+function renderOrders(){
+ const host=byId("ordersList");
+ if(!orders.length){host.innerHTML=`<p class="muted">${tr('ما كايناش طلبات.')}</p>`;return}
+ host.innerHTML=orders.map(o=>{
+  const items=orderItems.filter(i=>String(i.order_id)===String(o.id));
+  const status=o.status||"new";
+  const itemsHtml=items.length?items.map(i=>{
+   const p=adminProducts.find(x=>String(x.id)===String(i.product_id));
+   const name=i.product_name||p?.name_ar||p?.name||"—";
+   const qty=Number(i.quantity)||0, unit=Number(i.unit_price)||0;
+   const line=qty*unit;
+   const photo=p?.image_url?`<img src="${esc(p.image_url)}" alt="">`:`<div style="width:42px;height:42px;display:grid;place-items:center;background:#eef5ee;border-radius:10px;flex:0 0 42px">🍗</div>`;
+   return `<div class="order-item">${photo}<div class="item-info"><div class="item-name">${esc(name)}</div><div class="item-sub">${tr('الكمية')}: ${qty} kg${unit?` × ${money(unit)} / kg`:''}</div></div><div class="item-price">${money(line)}</div></div>`;
+  }).join(""):`<div class="muted">—</div>`;
+  const date=o.delivery_date?new Date(o.delivery_date+"T12:00:00").toLocaleDateString(locale()):"—";
+  const created=o.created_at?new Date(o.created_at).toLocaleString(locale()):"—";
+  const hasGps=o.latitude!==null&&o.latitude!==undefined&&o.longitude!==null&&o.longitude!==undefined;
+  const maps=hasGps?`https://www.google.com/maps?q=${o.latitude},${o.longitude}`:"";
+  const waze=hasGps?`https://waze.com/ul?ll=${o.latitude}%2C${o.longitude}&navigate=yes`:"";
+  const phone=String(o.phone||"").replace(/[^0-9+]/g,"");
+  const wa=customerWhatsapp(o.phone,o.id);
+  return `<article class="order-card">
+   <div class="order-head"><div><div class="order-customer">${esc(o.customer_name||'—')}</div><div class="order-status ${esc(status)}">${orderStatusLabel(status)}</div><div class="item-sub">#${o.id}</div></div><div class="order-total">${money(o.total)}</div></div>
+   <div class="order-items"><div class="order-items-title">▾ ${tr('المنتجات والكمية')} · ${items.reduce((sum,i)=>sum+Number(i.quantity||0),0).toFixed(2).replace(/\.?0+$/,'')} kg</div>${itemsHtml}</div>
+   <div class="order-meta">📅 <b>${tr('نهار التوصيل')}:</b> ${date}<br>🕒 <b>${tr('تاريخ الطلب')}:</b> ${created}<br>📞 <b>${esc(o.phone||'—')}</b><br>📝 <b>${tr('ملاحظة الزبون')}:</b> ${esc(o.customer_note||tr('بدون ملاحظة'))}<br>${hasGps?`📍 <a href="${maps}" target="_blank" rel="noopener">${tr('فتح Google Maps')}</a>`:`📍 ${tr('الموقع غير متوفر')}`}</div>
+   <div class="order-actions"><a class="wa" href="${wa}" target="_blank" rel="noopener">${tr('واتساب الزبون')}</a><a href="tel:${phone}">${tr('اتصال')}</a>${hasGps?`<a href="${maps}" target="_blank" rel="noopener">${tr('فتح Google Maps')}</a><a href="${waze}" target="_blank" rel="noopener">${tr('فتح Waze')}</a>`:''}<button type="button" onclick="editOrderNote(${o.id})">${tr('تعديل الملاحظة')}</button><button type="button" class="danger" onclick="deleteOrder(${o.id})">${tr('حذف الطلب')}</button></div>
+   <select class="order-status-select" aria-label="${tr('الحالة')}" onchange="updateStatus(${o.id},this.value)"><option value="new" ${status==="new"?'selected':''}>${tr('جديد')}</option><option value="accepted" ${status==="accepted"?'selected':''}>${tr('مقبول')}</option><option value="delivered" ${status==="delivered"?'selected':''}>${tr('تم التسليم')}</option><option value="cancelled" ${status==="cancelled"?'selected':''}>${tr('ملغى')}</option></select>
+  </article>`;
+ }).join("");
+}
+async function editOrderNote(id){const o=orders.find(x=>String(x.id)===String(id));if(!o)return;const note=prompt(tr("كتب الملاحظة الجديدة"),o.customer_note||"");if(note===null)return;const {error}=await db.from("orders").update({customer_note:note.trim()||null}).eq("id",id);if(error){alert(error.message);return}await loadAdminData()}
+async function deleteOrder(id){if(!confirm(tr("تأكيد حذف الطلب؟")+" #"+id))return;const {error:itemError}=await db.from("order_items").delete().eq("order_id",id);if(itemError){alert(itemError.message);return}const {error}=await db.from("orders").delete().eq("id",id);if(error){alert(error.message);return}await loadAdminData()}
+async function updateStatus(id,status){const {error}=await db.from("orders").update({status}).eq("id",id);if(error)alert(error.message);else loadAdminData()}
+function renderSupplier(){
+ const sums={};orderItems.forEach(i=>{const o=orders.find(o=>o.id===i.order_id);if(!o||!["new","accepted"].includes(o.status))return;const key=i.product_name;sums[key]=(sums[key]||0)+Number(i.quantity)});
+ supplierText=Object.entries(sums).map(([n,q])=>`${n}: ${q} kg`).join("\n");
+ byId("supplierList").innerHTML=supplierText?`<pre style="white-space:pre-wrap;font-family:inherit">${esc(supplierText)}</pre>`:`<p class="muted">${tr('ما كايناش طلبيات جديدة أو مقبولة للممون.')}</p>`;
+}
+function copySupplier(){if(!supplierText){alert(tr("اللائحة فارغة."));return}navigator.clipboard.writeText(supplierText).then(()=>alert(tr("تنسخات اللائحة.")),()=>alert(tr("ما قدرناش ننسخوها.")))}
+function renderAdminProducts(list){
+ byId("adminProducts").innerHTML=list.map(p=>`<div class="row" style="border-bottom:1px solid #eee;padding:9px 0"><span>${esc((currentLanguage==='fr'?(p.name||p.name_ar):(p.name_ar||p.name)))}<br><small>${money(p.price)} ${tr("بيع")} / ${money(p.cost)} ${tr("شراء")}</small></span><span style="flex:0 0 auto"><button class="secondary" onclick="editProduct(${p.id})">${tr("تعديل")}</button> <button class="danger" onclick="toggleProduct(${p.id},${p.is_active})">${p.is_active?tr("تعطيل"):tr("تفعيل")}</button></span></div>`).join("");
+ window.adminProductCache=list;
+}
+function editProduct(id){const p=window.adminProductCache.find(x=>x.id===id);if(!p)return;byId("editProductId").value=p.id;byId("pName").value=p.name||"";byId("pNameAr").value=p.name_ar||"";byId("pPrice").value=p.price;byId("pCost").value=p.cost;byId("pEmoji").value=p.emoji||"🍗";byId("pImage").value=p.image_url||"";window.scrollTo(0,document.body.scrollHeight)}
+function clearProductForm(){["editProductId","pName","pNameAr","pPrice","pCost","pImage"].forEach(id=>byId(id).value="");byId("pEmoji").value="🍗"}
+async function saveProduct(){
+ const id=byId("editProductId").value;const name=byId("pName").value.trim(),price=Number(byId("pPrice").value),cost=Number(byId("pCost").value);
+ if(!name||!Number.isFinite(price)||!Number.isFinite(cost)||price<0||cost<0){alert(tr("تأكد من الاسم والأثمنة."));return}
+ const row={name,name_ar:byId("pNameAr").value.trim()||null,price,cost,emoji:byId("pEmoji").value.trim()||"🍗",image_url:byId("pImage").value.trim()||null};
+ const result=id?await db.from("products").update(row).eq("id",Number(id)):await db.from("products").insert(row);
+ if(result.error){alert(tr("ما تحفظش المنتج: ")+result.error.message);return}
+ alert(tr("تحفظ المنتج."));clearProductForm();loadAdminData();loadProducts();
+}
+async function toggleProduct(id,active){const {error}=await db.from("products").update({is_active:!active}).eq("id",id);if(error)alert(error.message);else loadAdminData().then(loadProducts)}
+function toggleAdminPasswordVisibility(){
+ const a=byId("newAdminPassword"),b=byId("confirmAdminPassword");
+ const show=a.type==="password";a.type=show?"text":"password";b.type=show?"text":"password";
+}
+async function changeAdminPassword(){
+ const password=byId("newAdminPassword").value,confirmPassword=byId("confirmAdminPassword").value;
+ if(!password||!confirmPassword){alert("دخل الرمز الجديد وأكدو.");return}
+ if(password.length<6){alert("الرمز السري خاصو يكون فيه 6 أحرف أو أرقام على الأقل.");return}
+ if(password!==confirmPassword){alert("الرمزان ما متطابقينش.");return}
+ const {error}=await db.auth.updateUser({password});
+ if(error){alert("ما قدرناش نبدلو الرمز السري: "+error.message);return}
+ byId("newAdminPassword").value="";byId("confirmAdminPassword").value="";
+ alert("تبدل الرمز السري بنجاح. استعمل الرمز الجديد فالدخول المرة الجاية.");
+}
+
+async function saveSettings(){
+ const raw=byId("whatsappNumber").value.trim();
+ const number=raw.replace(/\D/g,"");
+ if(raw && (number.length<10 || number.length>15)){alert("دخل رقم واتساب صحيح مع رمز الدولة، مثلاً 2126XXXXXXXX.");return}
+ const {error}=await db.from("dajajcom_settings").upsert({id:1,whatsapp_number:number||null},{onConflict:"id"});
+ if(error){alert("ما قدرناش نحفظو رقم واتساب في Supabase: "+error.message);return}
+ whatsappNumber=number;
+ localStorage.setItem("dajajcom_capital",byId("capitalInput").value||"0");
+ alert(number?"تحفظ رقم واتساب بنجاح، وغادي يستعملوه جميع الزبناء.":"تحيدات قيمة رقم واتساب. تقدر تزيدها من بعد.");
+ await loadAdminData();
+}
+
+document.addEventListener("keydown",e=>{if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==="a"){e.preventDefault();showLogin()}});
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', event => {
+ event.preventDefault();
+ deferredInstallPrompt = event;
+ const wrap = document.getElementById('installAppWrap');
+ if (wrap) wrap.classList.remove('hidden');
+});
+window.addEventListener('appinstalled', () => {
+ deferredInstallPrompt = null;
+ const wrap = document.getElementById('installAppWrap');
+ if (wrap) wrap.classList.add('hidden');
+});
+document.addEventListener('DOMContentLoaded',async()=>{
+ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker:',err)));
+ }
+ const installButton = document.getElementById('installAppBtn');
+ if (installButton) installButton.addEventListener('click', async()=>{
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  document.getElementById('installAppWrap').classList.add('hidden');
+ });
+ setLanguage(currentLanguage);await loadWhatsappSetting();await loadProducts();await loadDeliveryDates();await checkSession();
+});
+</script>
+</body>
+</html>
